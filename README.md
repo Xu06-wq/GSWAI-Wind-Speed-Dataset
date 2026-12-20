@@ -1,22 +1,22 @@
 # Wind Speed Data for GSWAI
 
-This repository contains the wind-speed observations used in *Adaptive Point–Interval Forecasting of Wind Speed via Global Weight Sharing*.
+This repository accompanies *Adaptive Point–Interval Forecasting of Wind Speed via Global Weight Sharing*.
 
-## Files
+## Workbook
 
-- `Original Wind Speed Data.xlsx`: timestamps (`PCTimeStamp`) and 10-minute average wind speeds (m/s) for 30 turbines in Shandong, China.
+Download [Original Wind Speed Data.xlsx](./Original%20Wind%20Speed%20Data.xlsx) and open the worksheet `十分钟风速`. `PCTimeStamp` is the timestamp field. Columns prefixed `WTG01` through `WTG30` contain 10-minute average wind speeds in m/s for individual turbines. Blank cells are missing observations, not zeros. Timestamps are shown as recorded in the workbook.
 
-Use the WTG prefix in each column name to identify the turbine. Blank cells indicate missing observations and should not be interpreted as zero.
+## Four study series
 
-## Four main scenarios
+| Paper label | Turbine | Start (inclusive) | End (inclusive) | Scenario |
+| --- | --- | --- | --- | --- |
+| Data 1 | WTG09 | 2011-02-28 12:00 | 2011-05-08 22:30 | Stable |
+| Data 2 | WTG24 | 2011-03-16 15:00 | 2011-05-25 01:30 | Low volatility |
+| Data 3 | WTG05 | 2011-03-22 12:40 | 2011-05-30 23:10 | High volatility |
+| Data 4 | WTG08 | 2011-04-11 16:20 | 2011-06-20 02:50 | Distribution shift |
 
-Each scenario uses 10,000 consecutive observations from the specified turbine, beginning at the timestamp below (inclusive). Timestamps are those recorded in the workbook.
+For each series, select the indicated turbine column. Find the stated start time in `PCTimeStamp`, then take 10,000 consecutive rows including that starting row. The four selected windows contain no missing wind-speed values and have a 10-minute interval between consecutive timestamps.
 
-| Paper label | Turbine | Start | Scenario |
-|---|---|---|---|
-| Data 1 | WTG09 | 2011-02-28 12:00 | Stable |
-| Data 2 | WTG24 | 2011-03-16 15:00 | Low volatility |
-| Data 3 | WTG05 | 2011-03-22 12:40 | High volatility |
-| Data 4 | WTG08 | 2011-04-11 16:20 | Distribution shift |
+## Forecasting setup
 
-The forecasting input consists of the six preceding observations, and the chronological training/validation/test split is 60%/20%/20%. 
+Each input uses six consecutive observations to predict the next 10-minute wind-speed value. Across each 10,000-observation series, this construction yields 9,994 possible input–target pairs. The study uses a chronological training/validation/test split with proportions of 60%/20%/20%.
